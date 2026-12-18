@@ -1,0 +1,11 @@
+@model MangakaPage
+@{var a = Model.Mangaka; ViewData["Title"] = Catalog.FullName(a);}
+<a href="/Mangaka">← Манґаки</a>
+<h1>@Catalog.FullName(a)</h1>
+<p>Рік народження @a.BirthYear　 /　 Дебют @a.DebutYear</p>
+<partial name="_Actions" model="a.Id"/>
+<h2>Твори <em>@Model.Works.Count</em></h2>
+<div class="grid">
+@foreach(var m in Model.Works){<partial name="_Work" model="new WorkPage(m, a)"/>}
+</div>
+@if (Model.Works.Count == 0){<p>У цього манґаки поки немає творів у каталозі.</p>}

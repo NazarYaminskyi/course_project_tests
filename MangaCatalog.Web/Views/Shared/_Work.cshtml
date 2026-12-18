@@ -1,0 +1,8 @@
+@model WorkPage
+<article>
+<a class="card" href="/Manga/Details/@Model.Work.Id">
+<partial name="_Cover" model="Model.Work"/>
+<h3>@Model.Work.Title</h3></a>
+<a href="/Mangaka/Details/@Model.Mangaka.Id">@Catalog.FullName(Model.Mangaka)</a>
+<p>@Model.Work.Genre @Model.Work.ReleaseYear</p>
+</article>

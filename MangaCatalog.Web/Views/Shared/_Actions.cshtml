@@ -1,0 +1,6 @@
+@model long
+<div class="actions">
+<a class="btn" asp-action="Edit" asp-route-id="@Model">Редагувати</a>
+<form asp-action="Delete" asp-route-id="@Model" method="post" onsubmit="return confirm('Видалити цей запис? Цю дію не можна скасувати.')">
+<button class="danger">Видалити</button>
+</form></div>

@@ -1,0 +1,9 @@
+@model WorkPage
+@{ var m = Model.Work; ViewData["Title"] = m.Title; }
+<a href="/">← Каталог манґи</a>
+<section class="detail">
+<partial name="_Cover" model="m"/>
+<div><small>МАНҐА　 /　 @m.ReleaseYear</small><h1>@m.Title</h1>
+<a href="/Mangaka/Details/@m.MangakaId">@Catalog.FullName(Model.Mangaka) →</a>
+<dl><dt>Жанр</dt><dd>@m.Genre</dd><dt>Кількість томів</dt><dd>@m.VolumesCount</dd><dt>Статус</dt><dd>@Catalog.Labels[m.Status]</dd></dl>
+<partial name="_Actions" model="m.Id"/></div></section>

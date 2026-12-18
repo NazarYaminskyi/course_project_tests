@@ -1,0 +1,27 @@
+@model MangaCatalog.Web.Data.MangaRequest
+@{ViewData["Title"] = ViewContext.RouteData.Values["id"] == null ? "Додати манґу" : "Редагувати манґу";}
+<section class="editor">
+<a href="/">← Каталог манґи</a>
+<h1>@ViewData["Title"]</h1>
+@if (((Mangaka[])ViewBag.Mangakas).Length == 0)
+{
+<p>Щоб додати манґу, спочатку створи манґаку.</p><a class="btn" href="/Mangaka/Edit">Додати манґаку</a>
+}
+else
+{
+<form method="post" asp-action="Edit" asp-route-id="@ViewContext.RouteData.Values["id"]">
+<div asp-validation-summary="All" role="alert"></div>
+<label>Назва<input asp-for="Title" required></label>
+<label>Манґака<select asp-for="MangakaId" required><option value="">Вибери манґаку</option>
+@foreach(Mangaka a in ViewBag.Mangakas){<option value="@a.Id">@Catalog.FullName(a) @a.BirthYear</option>}
+</select></label>
+<label>Жанр<input asp-for="Genre" required></label>
+<label>Кількість томів<input asp-for="VolumesCount" min="1" max="250" required></label>
+<label>Статус<select asp-for="Status">
+@foreach(var s in Catalog.Labels){<option value="@s.Key">@s.Value</option>}
+</select></label>
+<label>Рік виходу<input asp-for="ReleaseYear" min="1700" max="@DateTime.UtcNow.Year" required></label>
+<div class="actions"><button>Зберегти</button><a href="/">Скасувати</a></div>
+</form>
+}
+</section>

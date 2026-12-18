@@ -1,0 +1,37 @@
+@model Catalog
+@{ ViewData["Title"] = "Каталог манґи"; }
+<section class="hero">
+
+<h1>Каталог манґи</h1>
+<a class="btn" href="/Manga/Edit">＋ Додати манґу</a>
+</section>
+<form class="filters" method="get">
+<input type="search" name="q" value="@Model.Q" aria-label="Пошук" placeholder="Назва або ім’я манґаки">
+<select name="genre" aria-label="Жанр"><option value="">Усі жанри</option>
+@foreach(var g in Model.Genres){<option value="@g" selected="@(g==Model.Genre)">@g</option>}
+</select>
+<select name="status" aria-label="Статус"><option value="">Усі статуси</option>
+@foreach(var s in Catalog.Labels){<option value="@s.Key" selected="@(s.Key==Model.Status)">@s.Value</option>}
+</select>
+<select name="sort" aria-label="Сортування">
+<option value="new">Спочатку нові</option>
+<option value="old" selected="@(Model.Sort=="old")">Спочатку давні</option>
+<option value="title" selected="@(Model.Sort=="title")">За назвою</option>
+</select>
+<button>Знайти</button><a href="/">Скинути</a>
+</form>
+<h2>Твори <em>@Model.Works.Count</em></h2>
+<div class="grid">
+@foreach (var work in Model.Works)
+{
+    <partial name="_Work" model="work" />
+}
+</div>
+@if (Model.Works.Count == 0)
+{
+    <div class="empty">
+    @if (Model.Genres.Length > 0) { <h3>Нічого не знайдено</h3><a href="/">Показати всі твори →</a> }
+    else if (!Model.HasMangakas) { <h3>Почни з манґаки</h3><p>Додай манґаку, щоб пов’язати з ним перший твір.</p><a href="/Mangaka/Edit">Додати манґаку →</a> }
+    else { <h3>У каталозі поки немає творів</h3><a href="/Manga/Edit">Додати першу манґу →</a> }
+    </div>
+}

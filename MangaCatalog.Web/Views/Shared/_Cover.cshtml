@@ -1,0 +1,2 @@
+@model Manga
+<div class="cover c@(Model.Id % 5)" aria-hidden="true"><b>@Model.Title</b><span>@Catalog.Labels[Model.Status]</span></div>

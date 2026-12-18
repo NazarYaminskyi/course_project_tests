@@ -1,0 +1,16 @@
+@model MangaCatalog.Web.Data.MangakaRequest
+@{ViewData["Title"] = ViewContext.RouteData.Values["id"] == null ? "Додати манґаку" : "Редагувати манґаку";}
+<section class="editor">
+<a href="/Mangaka">← Манґаки</a>
+<h1>@ViewData["Title"]</h1>
+
+<form method="post" asp-action="Edit" asp-route-id="@ViewContext.RouteData.Values["id"]">
+<div asp-validation-summary="All" role="alert"></div>
+<label>Ім’я<input asp-for="Name" required></label>
+<label>Прізвище<input asp-for="Surname" required></label>
+<label>Рік народження<input asp-for="BirthYear" min="1700" max="@DateTime.UtcNow.Year" required></label>
+<label>Рік дебюту<input asp-for="DebutYear" min="1710" max="@DateTime.UtcNow.Year" required></label>
+<div class="actions"><button>Зберегти</button><a href="/Mangaka">Скасувати</a></div>
+</form>
+
+</section>
